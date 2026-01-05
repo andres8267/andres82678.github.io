@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora de Interés</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #ff9a3c, #ff5f00);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    max-width: 550px;
+    width: 90%;
+    background: rgba(255,255,255,0.96);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+h2 {
+    text-align: center;
+    color: #d35400;
+}
+
+label {
+    font-weight: 600;
+    margin-top: 12px;
+    display: block;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: linear-gradient(135deg, #ff9a3c, #ff5f00);
+    color: white;
+    border: none;
+    font-size: 17px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.resultado {
+    margin-top: 20px;
+    background: #fff3e6;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.formula {
+    background: #ffe0c2;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-style: italic;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Calculadora de Interés por Andres :)</h2>
+
+<label>Capital inicial (P)</label>
+<input type="number" id="capital">
+
+<label>Tasa de interés anual (%) (r)</label>
+<input type="number" id="tasa">
+
+<label>Tiempo</label>
+<input type="number" id="tiempo">
+
+<label>Cual es el tiempo?</label>
+<select id="unidad">
+    <option value="anios">Años</option>
+    <option value="meses">Meses</option>
+</select>
+
+<label>Tipo de interés</label>
+<select id="tipo">
+    <option value="simple">Interés Simple</option>
+    <option value="compuesto">Interés Compuesto</option>
+</select>
+
+<button onclick="calcular()">Presione para calcular</button>
+
+<div class="resultado" id="resultado"></div>
+</div>
+
+<script>
+function calcular() {
+    let P = parseFloat(document.getElementById("capital").value);
+    let rAnual = parseFloat(document.getElementById("tasa").value) / 100;
+    let tiempo = parseFloat(document.getElementById("tiempo").value);
+    let unidad = document.getElementById("unidad").value;
+    let tipo = document.getElementById("tipo").value;
+
+    if (isNaN(P) || isNaN(rAnual) || isNaN(tiempo)) {
+        document.getElementById("resultado").innerHTML =
+            "⚠️ Complete todos los campos.";
+        return;
+    }
+
+    let A, formula, desarrollo;
+
+    if (tipo === "simple") {
+        let t = (unidad === "meses") ? tiempo / 12 : tiempo;
+        A = P + (P * rAnual * t);
+        formula = "A = P + (P × r × t)";
+        desarrollo = `A = ${P} + (${P} × ${rAnual} × ${t})`;
+    } else {
+        if (unidad === "meses") {
+            A = P * Math.pow((1 + rAnual / 12), tiempo);
+            formula = "A = P × (1 + r/12)<sup>meses</sup>";
+            desarrollo = `A = ${P} × (1 + ${rAnual}/12)<sup>${tiempo}</sup>`;
+        } else {
+            A = P * Math.pow((1 + rAnual), tiempo);
+            formula = "A = P × (1 + r)<sup>t</sup>";
+            desarrollo = `A = ${P} × (1 + ${rAnual})<sup>${tiempo}</sup>`;
+        }
+    }
+
+    document.getElementById("resultado").innerHTML = `
+        <div class="formula"><strong>Fórmula usada:</strong><br>${formula}</div>
+        <div><strong>Sustitución:</strong><br>${desarrollo}</div>
+        <hr>
+        <strong>Monto futuro (A):</strong> $${A.toFixed(2)}
+    `;
+}
+</script>
+
+</body>
+</html>
